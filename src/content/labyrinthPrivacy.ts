@@ -31,7 +31,7 @@ export const labyrinthPrivacy: Record<LabyrinthPrivacyLocale, PolicyDoc> = {
     "title": "Politique de confidentialité — Blind Labyrinth",
     "metaTitle": "Blind Labyrinth — Politique de confidentialité",
     "metaDescription": "Données traitées par le jeu mobile Blind Labyrinth (AdMob, Traqio, RevenueCat, Expo), finalités, consentement, conservation et vos droits.",
-    "updated": "Dernière mise à jour : 14 novembre 2026",
+    "updated": "Dernière mise à jour : 1er décembre 2026",
     "blocks": [
       {
         "h2": "Qui sommes-nous"
@@ -68,7 +68,7 @@ export const labyrinthPrivacy: Record<LabyrinthPrivacyLocale, PolicyDoc> = {
             [
               "**Traqio** (mesure des installations, notre propre outil)",
               "identifiant d'installation aléatoire, modèle, système, langue, version de l'app, provenance de l'installation (Play Install Referrer, SKAdNetwork, Apple Search Ads), identifiant d'achat anonyme, événements de jeu (tutoriel terminé, niveau réussi, boutique ouverte, achat avec prix et devise), revenu publicitaire estimé",
-              "savoir quelles campagnes amènent des joueurs et ce qu'elles rapportent. Traqio ne lit pas l'identifiant publicitaire et ne transmet rien à un réseau publicitaire"
+              "savoir quelles campagnes amènent des joueurs et ce qu'elles rapportent. Traqio lit aussi l'identifiant publicitaire (Android : sauf si vous avez limité le suivi publicitaire ; iOS : seulement si vous avez autorisé le suivi) et transmet l'installation et les événements de jeu (dont l'achat) à Meta et TikTok, pour qu'ils sachent quelle annonce vous a amené"
             ],
             [
               "**RevenueCat** (achats)",
@@ -105,7 +105,7 @@ export const labyrinthPrivacy: Record<LabyrinthPrivacyLocale, PolicyDoc> = {
         "h2": "Partage"
       },
       {
-        "p": "AdMob (Google) utilise les données pour ses propres finalités publicitaires : c'est un partage. Traqio, RevenueCat et Expo agissent pour notre compte (sous-traitants). Nous ne vendons aucune donnée."
+        "p": "AdMob (Google) utilise les données pour ses propres finalités publicitaires : c'est un partage. Via Traqio, l'identifiant publicitaire, l'installation et les événements de jeu (dont l'achat) sont partagés avec Meta et TikTok pour mesurer nos campagnes : c'est aussi un partage. Traqio, RevenueCat et Expo agissent pour notre compte (sous-traitants). Nous ne vendons aucune donnée."
       },
       {
         "h2": "Transferts et conservation"
@@ -137,7 +137,7 @@ export const labyrinthPrivacy: Record<LabyrinthPrivacyLocale, PolicyDoc> = {
     "title": "Privacy policy — Blind Labyrinth",
     "metaTitle": "Blind Labyrinth — Privacy policy",
     "metaDescription": "Data processed by the Blind Labyrinth mobile game (AdMob, Traqio, RevenueCat, Expo), purposes, consent, retention and your rights.",
-    "updated": "Last updated: 14 November 2026",
+    "updated": "Last updated: 1 December 2026",
     "blocks": [
       {
         "h2": "Who we are"
@@ -174,7 +174,7 @@ export const labyrinthPrivacy: Record<LabyrinthPrivacyLocale, PolicyDoc> = {
             [
               "**Traqio** (install measurement, our own tool)",
               "random install ID, device model, OS, language, app version, install source (Play Install Referrer, SKAdNetwork, Apple Search Ads), anonymous purchase ID, game events (tutorial completed, level cleared, shop opened, purchase with price and currency), estimated ad revenue",
-              "know which campaigns bring players and what they earn. Traqio does not read the advertising ID and forwards nothing to any ad network"
+              "know which campaigns bring players and what they earn. Traqio also reads the advertising ID (Android: unless you limited ad tracking; iOS: only if you allowed tracking) and forwards the install and game events (including purchases) to Meta and TikTok, so they know which ad brought you"
             ],
             [
               "**RevenueCat** (purchases)",
@@ -211,7 +211,7 @@ export const labyrinthPrivacy: Record<LabyrinthPrivacyLocale, PolicyDoc> = {
         "h2": "Sharing"
       },
       {
-        "p": "AdMob (Google) uses the data for its own advertising purposes: that is sharing. Traqio, RevenueCat and Expo act on our behalf (processors). We never sell data."
+        "p": "AdMob (Google) uses the data for its own advertising purposes: that is sharing. Through Traqio, the advertising ID, the install and game events (including purchases) are shared with Meta and TikTok to measure our campaigns: that is sharing too. Traqio, RevenueCat and Expo act on our behalf (processors). We never sell data."
       },
       {
         "h2": "Transfers and retention"
@@ -243,7 +243,7 @@ export const labyrinthPrivacy: Record<LabyrinthPrivacyLocale, PolicyDoc> = {
     "title": "Política de privacidad — Blind Labyrinth",
     "metaTitle": "Blind Labyrinth — Política de privacidad",
     "metaDescription": "Datos tratados por el juego móvil Blind Labyrinth (AdMob, Traqio, RevenueCat, Expo), finalidades, consentimiento, conservación y tus derechos.",
-    "updated": "Última actualización: 14 de noviembre de 2026",
+    "updated": "Última actualización: 1 de diciembre de 2026",
     "blocks": [
       {
         "h2": "Quiénes somos"
@@ -280,7 +280,7 @@ export const labyrinthPrivacy: Record<LabyrinthPrivacyLocale, PolicyDoc> = {
             [
               "**Traqio** (medición de instalaciones, nuestra propia herramienta)",
               "ID de instalación aleatorio, modelo, sistema, idioma, versión de la app, origen de la instalación (Play Install Referrer, SKAdNetwork, Apple Search Ads), ID de compra anónimo, eventos de juego (tutorial completado, nivel superado, tienda abierta, compra con precio y moneda), ingresos publicitarios estimados",
-              "saber qué campañas traen jugadores y cuánto generan. Traqio no lee el identificador publicitario y no envía nada a ninguna red publicitaria"
+              "saber qué campañas traen jugadores y cuánto generan. Traqio también lee el identificador publicitario (Android: salvo si limitaste el seguimiento publicitario; iOS: solo si autorizaste el seguimiento) y envía la instalación y los eventos de juego (incluidas las compras) a Meta y TikTok, para que sepan qué anuncio te trajo"
             ],
             [
               "**RevenueCat** (compras)",
@@ -317,7 +317,7 @@ export const labyrinthPrivacy: Record<LabyrinthPrivacyLocale, PolicyDoc> = {
         "h2": "Compartir"
       },
       {
-        "p": "AdMob (Google) usa los datos para sus propios fines publicitarios: eso es compartir. Traqio, RevenueCat y Expo actúan por cuenta nuestra (encargados del tratamiento). Nunca vendemos datos."
+        "p": "AdMob (Google) usa los datos para sus propios fines publicitarios: eso es compartir. A través de Traqio, el identificador publicitario, la instalación y los eventos de juego (incluidas las compras) se comparten con Meta y TikTok para medir nuestras campañas: eso también es compartir. Traqio, RevenueCat y Expo actúan por cuenta nuestra (encargados del tratamiento). Nunca vendemos datos."
       },
       {
         "h2": "Transferencias y conservación"
