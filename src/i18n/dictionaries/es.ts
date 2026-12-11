@@ -468,7 +468,7 @@ export const es: Dictionary = {
     metaTitle: 'Política de privacidad',
     metaDescription: 'Cómo khufu.io recopila y trata tus datos personales: analítica, formulario de contacto, cookies y tus derechos.',
     title: 'Política de privacidad',
-    updated: 'Última actualización: septiembre de 2026',
+    updated: 'Última actualización: diciembre de 2026',
     sections: [
       {
         heading: 'Responsable del tratamiento',

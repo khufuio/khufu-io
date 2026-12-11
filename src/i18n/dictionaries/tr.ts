@@ -483,7 +483,7 @@ export const tr: Dictionary = {
     metaTitle: 'Gizlilik politikası',
     metaDescription: 'khufu.io kişisel verilerinizi nasıl toplar ve işler: analitik, iletişim formu, çerezler ve haklarınız.',
     title: 'Gizlilik politikası',
-    updated: 'Son güncelleme: Eylül 2026',
+    updated: 'Son güncelleme: Aralık 2026',
     sections: [
       {
         heading: 'Veri sorumlusu',

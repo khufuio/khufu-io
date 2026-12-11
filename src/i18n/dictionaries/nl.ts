@@ -468,7 +468,7 @@ export const nl: Dictionary = {
     metaTitle: 'Privacybeleid',
     metaDescription: 'Hoe khufu.io je persoonsgegevens verzamelt en verwerkt: analytics, contactformulier, cookies en je rechten.',
     title: 'Privacybeleid',
-    updated: 'Laatst bijgewerkt: september 2026',
+    updated: 'Laatst bijgewerkt: december 2026',
     sections: [
       {
         heading: 'Verwerkingsverantwoordelijke',

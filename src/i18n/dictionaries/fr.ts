@@ -487,7 +487,7 @@ export const fr = {
     metaTitle: 'Politique de confidentialité',
     metaDescription: 'Comment khufu.io collecte et traite vos données personnelles : analytics, formulaire de contact, cookies et vos droits.',
     title: 'Politique de confidentialité',
-    updated: 'Dernière mise à jour : septembre 2026',
+    updated: 'Dernière mise à jour : décembre 2026',
     sections: [
       {
         heading: 'Responsable du traitement',

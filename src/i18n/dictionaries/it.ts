@@ -483,7 +483,7 @@ export const it: Dictionary = {
     metaTitle: 'Informativa sulla privacy',
     metaDescription: 'Come khufu.io raccoglie e tratta i tuoi dati personali: analytics, modulo di contatto, cookie e i tuoi diritti.',
     title: 'Informativa sulla privacy',
-    updated: 'Ultimo aggiornamento: settembre 2026',
+    updated: 'Ultimo aggiornamento: dicembre 2026',
     sections: [
       {
         heading: 'Titolare del trattamento',

@@ -6,6 +6,7 @@ import { Container } from '@/components/ui/container'
 import { PageHeader } from '@/components/ui/pageHeader'
 import { PolicyBlocks } from '@/components/ui/policyBlocks'
 import { youtubeAnchor, youtubeApiCopy } from '@/content/youtubeApi'
+import { tiktokAnchor, tiktokApiCopy } from '@/content/tiktokApi'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
@@ -24,6 +25,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   const locale: Locale = isLocale(raw) ? raw : defaultLocale
   const p = getDictionary(locale).privacyPage
   const yt = youtubeApiCopy[locale]
+  const tt = tiktokApiCopy[locale]
 
   return (
     <>
@@ -42,6 +44,13 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
               <h2 className="text-lg font-semibold">{yt.heading}</h2>
               <div className="mt-3">
                 <PolicyBlocks blocks={yt.privacy.map((text) => ({ p: text }))} />
+              </div>
+            </div>
+            {/* Read by TikTok app review for « Khufu Studio » (todo cmxibei3). */}
+            <div id={tiktokAnchor} className="scroll-mt-24">
+              <h2 className="text-lg font-semibold">{tt.heading}</h2>
+              <div className="mt-3">
+                <PolicyBlocks blocks={tt.privacy.map((text) => ({ p: text }))} />
               </div>
             </div>
           </div>
