@@ -1,10 +1,12 @@
+import { randomUUID } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { site } from '@/content/site'
 import { getLeadMagnet, pdfPath } from '@/content/leadMagnets'
 import { deliveryEmail, nurtureSequence } from '@/content/leadMagnets/nurture'
 import { renderEmail, listUnsubscribeHeaders } from '@/lib/email'
-import { captureLead } from '@/lib/posthogServer'
+import { captureLead, type LeadCapture } from '@/lib/posthogServer'
+import { captureLeadTraqio } from '@/lib/traqioServer'
 import { isKnownInternalSource } from '@/lib/internalSource'
 
 export const runtime = 'nodejs'
@@ -60,6 +62,11 @@ function tagHeaders(slug: string, step: string): Record<string, string> {
   }
 }
 
+/** Both sinks, independent: one being down never costs the other its copy. */
+async function recordLead(lead: LeadCapture): Promise<void> {
+  await Promise.all([captureLead(lead), captureLeadTraqio(lead)])
+}
+
 /**
  * Lead magnet capture: delivers the guide, notifies the founder, and schedules
  * the follow-up sequence.
@@ -106,7 +113,8 @@ export async function POST(req: NextRequest) {
   // 1. Deliver the guide.
   const delivery = deliveryEmail(magnet, leadCtx)
   const rendered = renderEmail(delivery)
-  const { error } = await resend.emails.send({
+  const captureId = randomUUID()
+  const { data: sent, error } = await resend.emails.send({
     from,
     to: email,
     subject: delivery.subject,
@@ -121,7 +129,37 @@ export async function POST(req: NextRequest) {
     // (the client never gates the download on this call), so a Resend outage that
     // also erased the capture would quietly delete a paid click from the funnel —
     // the ad spend would show a visit and no lead that ever existed.
-    await captureLead({ email, magnet: magnet.slug, placement: body.placement, utm, source, delivered: false })
+    //
+    // The notification goes out here too: the address the guide was refused for is
+    // then in the mailbox, and in a mail HQ can read it back from.
+    const alert = await resend.emails
+      .send({
+        from,
+        to: notifyTo,
+        replyTo: email,
+        subject: `[lead] ${magnet.label} — ${email} (guide NOT delivered)`,
+        headers: tagHeaders(magnet.slug, 'notification'),
+        text: [
+          `New lead magnet download — Resend refused the guide email, nothing was sent to the lead.`,
+          ``,
+          `Guide: ${magnet.title}`,
+          `Email: ${email}`,
+          `Reason: ${error.message ?? String(error)}`,
+          `Capture: ${captureId}`,
+        ].join('\n'),
+      })
+      .catch((e: unknown) => ({ data: null, error: e }))
+    if (alert.error) console.error('[lead-magnet] failure notification failed:', alert.error)
+    await recordLead({
+      captureId,
+      email,
+      emailRef: alert.data ? { id: alert.data.id, field: 'reply_to' } : undefined,
+      magnet: magnet.slug,
+      placement: body.placement,
+      utm,
+      source,
+      delivered: false,
+    })
     return NextResponse.json(
       { ok: false, reason: 'send_failed', detail: error.message ?? String(error) },
       { status: 502 },
@@ -185,6 +223,7 @@ export async function POST(req: NextRequest) {
         : 'Campaign: none (organic or untagged link)',
       `Came from: ${source ?? 'direct / ad'}`,
       `PDF: ${site.url}${pdfPath(magnet.slug)}`,
+      `Capture: ${captureId}`,
       ``,
       `Follow-ups scheduled: ${scheduledIds.length}/${sequence.length} (day ${sequence.map((m) => m.delayDays).join(', ')}).`,
       // Printed here so an "unsubscribe" reply can be honoured from this very
@@ -196,16 +235,18 @@ export async function POST(req: NextRequest) {
     return res
   })
 
-  // The lead record goes to PostHog, not to Resend.
+  // The lead record goes to PostHog and Traqio, not to Resend's contacts.
   //
   // Writing a Resend contact needs a FULL-ACCESS key, and this deployment is a
   // public-facing site: a key that can read every contact and delete a verified
   // domain does not belong here. PostHog's ingestion key is write-only and
-  // already public, so recording the lead costs no privilege at all. HQ — which
-  // runs locally and does hold a full-access key — reads these events and owns
-  // the list from there.
-  const record = captureLead({
+  // already public, and Traqio's server key only writes events, so recording the
+  // lead costs no privilege at all. HQ — which runs locally and does hold a
+  // full-access key — reads these events and owns the list from there.
+  const record = recordLead({
+    captureId,
     email,
+    emailRef: sent ? { id: sent.id, field: 'to' } : undefined,
     magnet: magnet.slug,
     placement: body.placement,
     utm,

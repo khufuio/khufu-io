@@ -16,7 +16,18 @@ import { site } from '@/content/site'
 const HOST = 'https://us.i.posthog.com'
 
 export type LeadCapture = {
+  /**
+   * Random id of this capture, sent to PostHog AND Traqio: HQ imports from both
+   * while they run in parallel, and this is what makes the two copies one lead.
+   */
+  captureId: string
   email: string
+  /**
+   * A Resend mail that names the lead, and the field the address sits in: `to` on
+   * the guide, `reply_to` on the founder notification when the guide was refused.
+   * What Traqio gets instead of the address (see lib/traqioServer.ts).
+   */
+  emailRef?: { id: string; field: 'to' | 'reply_to' }
   magnet: string
   placement?: string
   utm: Record<string, string>
@@ -67,6 +78,7 @@ export async function captureLead(lead: LeadCapture): Promise<boolean> {
         distinct_id: lead.email,
         timestamp: new Date().toISOString(),
         properties: {
+          capture_id: lead.captureId,
           email: lead.email,
           magnet: lead.magnet,
           placement: lead.placement ?? 'unknown',

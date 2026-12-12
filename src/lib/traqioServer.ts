@@ -1,0 +1,80 @@
+import type { LeadCapture } from '@/lib/posthogServer'
+
+/**
+ * Server-side Traqio capture of a lead — the twin of lib/posthogServer.ts, sent
+ * in parallel until PostHog is retired (todo cmxkev4n).
+ *
+ * ⚠️ NO EMAIL ADDRESS LEAVES THROUGH HERE. An analytics store has no use for it.
+ * The event carries `lead_email_id`, the opaque Resend id of a mail that names the
+ * lead; HQ, which holds the full-access Resend key, reads the address there.
+ * Resend keeps a sent mail for 30 days, so HQ must import within that window —
+ * past it, the founder notification in the mailbox still holds the address.
+ *
+ * Uses a SECRET server key (`tq_sk_…`), unlike PostHog's public one: Traqio only
+ * accepts backend events with it. It can write events and read nothing.
+ */
+const ENDPOINT = 'https://api.traqio.app/ingest/analytics/server'
+const ATTEMPTS = 2
+
+/** `placement` is public input: anything that is not a plain slug could be an address. */
+const SLUG = /^[a-z0-9_-]{1,40}$/i
+const EMAIL_LIKE = /\S+@\S+/
+
+export function traqioLeadBatch(lead: LeadCapture, now: number): Record<string, unknown> {
+  const utm = Object.fromEntries(Object.entries(lead.utm).filter(([, v]) => !EMAIL_LIKE.test(v)))
+  return {
+    // Random per capture, never the address (PostHog's distinct_id is the address).
+    anonymousId: lead.captureId,
+    events: [
+      {
+        // Traqio derives the row's key from (product, anonymousId, id): a retry of a
+        // request that did land is stored once.
+        id: lead.captureId,
+        kind: 'custom',
+        name: 'lead_magnet_captured',
+        ts: now,
+        props: {
+          capture_id: lead.captureId,
+          magnet: lead.magnet,
+          placement: lead.placement && SLUG.test(lead.placement) ? lead.placement : 'unknown',
+          internal_source: lead.source ?? 'direct',
+          ...utm,
+          delivered: lead.delivered,
+          scheduled_email_ids: lead.scheduledIds ?? [],
+          lead_email_id: lead.emailRef?.id ?? null,
+          lead_email_field: lead.emailRef?.field ?? null,
+        },
+      },
+    ],
+  }
+}
+
+/** Record a captured lead in Traqio. Never throws; returns whether it landed. */
+export async function captureLeadTraqio(lead: LeadCapture): Promise<boolean> {
+  const key = process.env.TRAQIO_SECRET_KEY
+  if (!key) {
+    console.warn('[lead-magnet] TRAQIO_SECRET_KEY unset — lead not sent to Traqio:', lead.captureId)
+    return false
+  }
+
+  const body = JSON.stringify(traqioLeadBatch(lead, Date.now()))
+  for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
+        body,
+        signal: AbortSignal.timeout(5000),
+      })
+      // A refused event still answers 2xx, with `accepted: 0` — read the body.
+      const answer = (await res.json().catch(() => null)) as { accepted?: number } | null
+      if (res.ok && (answer?.accepted ?? 0) > 0) return true
+      console.error('[lead-magnet] LEAD NOT IN TRAQIO:', lead.captureId, res.status, JSON.stringify(answer))
+      // Our fault (bad key, bad payload): the same request would be refused again.
+      if (res.status < 500 && res.status !== 429) return false
+    } catch (e) {
+      console.error('[lead-magnet] LEAD NOT IN TRAQIO:', lead.captureId, e instanceof Error ? e.message : String(e))
+    }
+  }
+  return false
+}

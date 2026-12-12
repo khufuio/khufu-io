@@ -13,18 +13,19 @@ cp .env.example .env.local   # every variable is documented there
 npm run dev
 ```
 
-Gate before shipping: `npm run lint && npm run typecheck && npm run build && npm run check:sprint`.
+Gate before shipping: `npm run lint && npm run typecheck && npm test && npm run build && npm run check:sprint`.
 
 ## Analytics & ad tracking
 
 | Tool | What it does | Where |
 |---|---|---|
 | PostHog | Product analytics, funnel events, server-side lead record | `components/analytics/posthogProvider.tsx`, `lib/analytics.ts`, `lib/posthogServer.ts` |
+| Traqio | Same events, in parallel with PostHog. The server-side lead record carries no email address: HQ reads it from Resend through `lead_email_id` | `lib/traqio.ts`, `lib/traqioServer.ts` |
 | LinkedIn Insight Tag | Retargeting audiences + Campaign Manager conversion | `components/analytics/linkedInInsightTag.tsx`, `lib/linkedin.ts` |
 
-Both read the same consent state (`lib/consent.ts`, written by the cookie banner).
+PostHog, Traqio and LinkedIn read the same consent state (`lib/consent.ts`, written by the cookie banner).
 The banner only shows in the EU/EEA/UK. There, PostHog runs until the visitor
-declines, and LinkedIn waits for an explicit "Accept". Everywhere else both run
+declines, and LinkedIn waits for an explicit "Accept". Everywhere else all run
 unless the visitor declines.
 
 ### The LinkedIn conversion — read this before reading a CPL

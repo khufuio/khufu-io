@@ -12,6 +12,7 @@
     "pdfs": "tsx scripts/buildLeadMagnetPdfs.ts",
     "partner-kit": "tsx scripts/buildPartnerKit.ts",
     "typecheck": "next typegen && tsc --noEmit",
+    "test": "tsx --test src/lib/*.test.ts",
     "check:sprint": "tsx scripts/checkSprintSlots.ts && tsx scripts/checkSprintLocales.ts",
     "check:sprint-html": "tsx scripts/checkSprintHtml.ts",
     "check:proof": "tsx scripts/checkProofLocales.ts",
