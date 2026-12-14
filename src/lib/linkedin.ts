@@ -19,7 +19,7 @@ export const LINKEDIN_PARTNER_ID = process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID ?
  * with JavaScript event") and pasted into the environment.
  *
  * `contact` — « un contact a été pris » (decision cmu7x1yj): ONE conversion for
- * the three exits of /sprint-v1, fired at the same point as their PostHog event
+ * the three exits of /sprint-v1, fired at the same point as their Traqio event
  * so the two tools can be reconciled:
  *   - `sprint_booking_opened`     (sprintContact.tsx modal, sprintBookingLink.tsx closing)
  *   - `sprint_callback_requested` (sprintCallback.tsx, only after the server said yes)
@@ -62,15 +62,15 @@ function readCookie(name: string): string | undefined {
 }
 
 /**
- * Whether the ad tag may run, read off the SAME consent state as PostHog
+ * Whether the ad tag may run, read off the SAME consent state as Traqio
  * (lib/consent.ts, written by the cookie banner) — no second mechanism.
  *
- * ⚠️ ONE DELIBERATE DIFFERENCE with PostHog, and it is the threshold, not the
- * mechanism: where the banner is shown (EU/EEA/UK), PostHog runs until refused
+ * ⚠️ ONE DELIBERATE DIFFERENCE with Traqio, and it is the threshold, not the
+ * mechanism: where the banner is shown (EU/EEA/UK), Traqio runs until refused
  * (audience measurement), but an advertising tracker waits for an explicit
  * "Accept" — a third-party ad cookie before consent is exactly what the CNIL
  * fines. Everywhere else (no banner) it runs unless the visitor refused, like
- * PostHog.
+ * Traqio.
  */
 export function linkedInAllowed(): boolean {
   if (typeof window === 'undefined') return false

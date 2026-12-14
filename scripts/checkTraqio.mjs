@@ -1,5 +1,5 @@
 /**
- * Checks, on a LIVE deployment, that the Traqio web SDK (run beside PostHog, see
+ * Checks, on a LIVE deployment, that the Traqio web SDK (see
  * src/lib/traqio.ts) actually sends page views and custom events, and what the
  * ingest answers. Prints every request to the Traqio endpoint with its status
  * and response body, plus the page's console warnings/errors.

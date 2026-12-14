@@ -68,21 +68,12 @@ const nextConfig: NextConfig = {
     '/brand/k': ['./src/assets/fonts/**'],
   },
 
-  // Reverse-proxy PostHog AND Traqio through our own domain to dodge ad-blockers.
-  // Both sinks must sit behind the same first-party proxy, or the PostHog/Traqio
-  // comparison (todo traqio cmwr3tlr) measures ad-blockers instead of the tools.
+  // Reverse-proxy Traqio through our own domain to dodge ad-blockers.
   // Traqio's ingest checks the browser's Origin (forwarded as-is by the rewrite)
   // and reads the visitor's country off the first X-Forwarded-For entry.
   async rewrites() {
-    return [
-      { source: '/tq/:path*', destination: 'https://api.traqio.app/:path*' },
-      { source: '/ingest/static/:path*', destination: 'https://us-assets.i.posthog.com/static/:path*' },
-      { source: '/ingest/:path*', destination: 'https://us.i.posthog.com/:path*' },
-      { source: '/ingest/decide', destination: 'https://us.i.posthog.com/decide' },
-    ]
+    return [{ source: '/tq/:path*', destination: 'https://api.traqio.app/:path*' }]
   },
-  // Required for PostHog trailing-slash API requests to work through the proxy.
-  skipTrailingSlashRedirect: true,
 }
 
 export default nextConfig

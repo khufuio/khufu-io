@@ -495,7 +495,7 @@ export const de: Dictionary = {
       },
       {
         heading: 'Reichweitenmessung',
-        body: 'Wir nutzen PostHog, um die Nutzung der Website zu verstehen (Seitenaufrufe, Nutzerwege). Die Daten werden aggregiert verarbeitet und dienen ausschließlich der Verbesserung der Website.',
+        body: 'Wir nutzen Traqio, um die Nutzung der Website zu verstehen (Seitenaufrufe, Nutzerwege). Die Daten werden aggregiert verarbeitet und dienen ausschließlich der Verbesserung der Website.',
       },
       {
         heading: 'Werbung auf LinkedIn',

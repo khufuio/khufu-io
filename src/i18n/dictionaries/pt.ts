@@ -495,7 +495,7 @@ export const pt: Dictionary = {
       },
       {
         heading: 'Medição de audiência',
-        body: 'Utilizamos o PostHog para compreender a utilização do site (páginas vistas, percursos). Os dados são tratados de forma agregada e servem unicamente para melhorar o site.',
+        body: 'Utilizamos o Traqio para compreender a utilização do site (páginas vistas, percursos). Os dados são tratados de forma agregada e servem unicamente para melhorar o site.',
       },
       {
         heading: 'Publicidade no LinkedIn',

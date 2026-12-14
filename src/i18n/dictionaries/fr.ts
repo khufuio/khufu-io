@@ -499,7 +499,7 @@ export const fr = {
       },
       {
         heading: 'Mesure d’audience',
-        body: 'Nous utilisons PostHog pour comprendre l’usage du site (pages vues, parcours). Les données sont traitées de façon agrégée et servent uniquement à améliorer le site.',
+        body: 'Nous utilisons Traqio pour comprendre l’usage du site (pages vues, parcours). Les données sont traitées de façon agrégée et servent uniquement à améliorer le site.',
       },
       {
         heading: 'Publicité LinkedIn',

@@ -1,11 +1,9 @@
 import assert from 'node:assert/strict'
 import { afterEach, test } from 'node:test'
-import { captureLead, type LeadCapture } from './posthogServer'
-import { captureLeadTraqio, traqioLeadBatch } from './traqioServer'
+import { captureLeadTraqio, traqioLeadBatch, type LeadCapture } from './traqioServer'
 
 const lead: LeadCapture = {
   captureId: '6f1c2f0e-6c0b-4c53-9b61-0a4f3f3a2b11',
-  email: 'founder@example.com',
   emailRef: { id: 'resend-id-1', field: 'to' },
   magnet: 'playbook',
   placement: 'hero',
@@ -31,7 +29,6 @@ const accepted = (): Response => Response.json({ ok: true, accepted: 1, refused:
 afterEach(() => {
   globalThis.fetch = realFetch
   delete process.env.TRAQIO_SECRET_KEY
-  delete process.env.NEXT_PUBLIC_POSTHOG_KEY
 })
 
 test('no email address reaches Traqio, not even through the public inputs', () => {
@@ -52,13 +49,6 @@ test('the event carries what HQ needs to find the address and dedupe', () => {
   assert.equal(event.props.lead_email_id, 'resend-id-1')
   assert.equal(event.props.lead_email_field, 'to')
   assert.equal(event.props.placement, 'hero')
-})
-
-test('PostHog and Traqio receive the same capture_id', async () => {
-  process.env.NEXT_PUBLIC_POSTHOG_KEY = 'phc_test'
-  const calls = stubFetch([Response.json({ status: 1 })])
-  assert.equal(await captureLead(lead), true)
-  assert.equal(JSON.parse(String(calls[0].init.body)).properties.capture_id, lead.captureId)
 })
 
 test('a network failure is retried once, with the same id', async () => {

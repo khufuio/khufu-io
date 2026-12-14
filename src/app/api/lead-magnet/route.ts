@@ -5,7 +5,6 @@ import { site } from '@/content/site'
 import { getLeadMagnet, pdfPath } from '@/content/leadMagnets'
 import { deliveryEmail, nurtureSequence } from '@/content/leadMagnets/nurture'
 import { renderEmail, listUnsubscribeHeaders } from '@/lib/email'
-import { captureLead, type LeadCapture } from '@/lib/posthogServer'
 import { captureLeadTraqio } from '@/lib/traqioServer'
 import { isKnownInternalSource } from '@/lib/internalSource'
 
@@ -60,11 +59,6 @@ function tagHeaders(slug: string, step: string): Record<string, string> {
     'X-Khufu-Magnet': slug,
     'X-Khufu-Step': step,
   }
-}
-
-/** Both sinks, independent: one being down never costs the other its copy. */
-async function recordLead(lead: LeadCapture): Promise<void> {
-  await Promise.all([captureLead(lead), captureLeadTraqio(lead)])
 }
 
 /**
@@ -150,9 +144,8 @@ export async function POST(req: NextRequest) {
       })
       .catch((e: unknown) => ({ data: null, error: e }))
     if (alert.error) console.error('[lead-magnet] failure notification failed:', alert.error)
-    await recordLead({
+    await captureLeadTraqio({
       captureId,
-      email,
       emailRef: alert.data ? { id: alert.data.id, field: 'reply_to' } : undefined,
       magnet: magnet.slug,
       placement: body.placement,
@@ -235,17 +228,15 @@ export async function POST(req: NextRequest) {
     return res
   })
 
-  // The lead record goes to PostHog and Traqio, not to Resend's contacts.
+  // The lead record goes to Traqio, not to Resend's contacts.
   //
   // Writing a Resend contact needs a FULL-ACCESS key, and this deployment is a
   // public-facing site: a key that can read every contact and delete a verified
-  // domain does not belong here. PostHog's ingestion key is write-only and
-  // already public, and Traqio's server key only writes events, so recording the
-  // lead costs no privilege at all. HQ — which runs locally and does hold a
+  // domain does not belong here. Traqio's server key only writes events, so
+  // recording the lead costs no privilege at all. HQ — which runs locally and does hold a
   // full-access key — reads these events and owns the list from there.
-  const record = recordLead({
+  const record = captureLeadTraqio({
     captureId,
-    email,
     emailRef: sent ? { id: sent.id, field: 'to' } : undefined,
     magnet: magnet.slug,
     placement: body.placement,

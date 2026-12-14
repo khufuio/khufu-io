@@ -495,7 +495,7 @@ export const pl: Dictionary = {
       },
       {
         heading: 'Pomiar ruchu',
-        body: 'Używamy PostHog, aby rozumieć korzystanie z serwisu (odsłony, ścieżki). Dane są przetwarzane w formie zagregowanej i służą wyłącznie do ulepszania serwisu.',
+        body: 'Używamy Traqio, aby rozumieć korzystanie z serwisu (odsłony, ścieżki). Dane są przetwarzane w formie zagregowanej i służą wyłącznie do ulepszania serwisu.',
       },
       {
         heading: 'Reklama na LinkedIn',

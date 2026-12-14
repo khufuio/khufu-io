@@ -3,7 +3,7 @@ import { readInternalSource, type InternalSource } from './internalSource'
 /**
  * Campaign tags carried from an ad click into our own systems.
  *
- * PostHog stores them session-side, but the lead email is what tells us later
+ * Analytics stores them session-side, but the lead email is what tells us later
  * which campaign produced a paid sprint. Without this hop the chain breaks
  * exactly where it matters: attributable on arrival, anonymous at the outcome.
  *

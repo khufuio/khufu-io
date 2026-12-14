@@ -6,7 +6,7 @@ import '../globals.css'
 import { defaultLocale, isLocale, locales, localeHrefLang, dir, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/getDictionary'
 import { site } from '@/content/site'
-import { PostHogProvider } from '@/components/analytics/posthogProvider'
+import { TraqioInit } from '@/components/analytics/traqioInit'
 import { SiteHeader } from '@/components/layout/siteHeader'
 import { SiteFooter } from '@/components/layout/siteFooter'
 import { WhatsAppButton } from '@/components/layout/whatsappButton'
@@ -87,15 +87,14 @@ export default async function LocaleLayout({
     <html lang={localeHrefLang[locale]} dir={dir(locale)} className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body>
         <Suspense fallback={null}>
-          <PostHogProvider>
-            <OrganizationJsonLd locale={locale} />
-            <SiteHeader locale={locale} dict={dict} />
-            <main id="main">{children}</main>
-            <SiteFooter locale={locale} dict={dict} />
-            <WhatsAppButton locale={locale} />
-            <CookieBanner locale={locale} />
-            <LinkedInInsightTag />
-          </PostHogProvider>
+          <TraqioInit />
+          <OrganizationJsonLd locale={locale} />
+          <SiteHeader locale={locale} dict={dict} />
+          <main id="main">{children}</main>
+          <SiteFooter locale={locale} dict={dict} />
+          <WhatsAppButton locale={locale} />
+          <CookieBanner locale={locale} />
+          <LinkedInInsightTag />
         </Suspense>
       </body>
     </html>

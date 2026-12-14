@@ -16,7 +16,7 @@ import { useSprintContact } from '@/components/sprint/sprintContact'
  *
  * ⛔ IT IS NOT A SECOND CONVERSION PATH. It is `SprintCta` itself: same anchor,
  * same modal, same state, same events. Its only own property is `placement:
- * 'floating'`, NEW and stable, so PostHog can tell whether it earns its place —
+ * 'floating'`, NEW and stable, so analytics can tell whether it earns its place —
  * ⛔ never recycle an existing placement for it, and never rename this one.
  *
  * ⚠️ ON EVERY WIDTH, NOT ONLY DESKTOP — and mobile is where it matters most. The

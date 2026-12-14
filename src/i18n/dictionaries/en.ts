@@ -480,7 +480,7 @@ export const en: Dictionary = {
       },
       {
         heading: 'Analytics',
-        body: 'We use PostHog to understand how the site is used (page views, journeys). Data is processed in aggregate and used solely to improve the site.',
+        body: 'We use Traqio to understand how the site is used (page views, journeys). Data is processed in aggregate and used solely to improve the site.',
       },
       {
         heading: 'LinkedIn advertising',

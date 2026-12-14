@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import posthog from 'posthog-js'
 import type { Locale } from '@/i18n/config'
 import { CONSENT_EVENT, CONSENT_KEY, REGION_COOKIE, type Consent } from '@/lib/consent'
 import { traqioOptOut } from '@/lib/traqio'
@@ -28,10 +27,10 @@ function readCookie(name: string): string | undefined {
 /**
  * Cookie-consent banner. Analytics run by default (opt-out model); this banner is
  * shown ONLY to EU/EEA/UK visitors (REGION_COOKIE stamped by the middleware).
- * "Accepter" keeps PostHog on, "Refuser" actually stops it (opt_out_capturing).
+ * "Accepter" keeps Traqio on, "Refuser" actually stops it (forgetMe).
  * The LinkedIn Insight Tag listens to the same CONSENT_EVENT and, in this
  * region, only loads on "Accepter" (see lib/linkedin.ts).
- * The choice is stored in localStorage and re-applied on load (see posthogProvider).
+ * The choice is stored in localStorage and re-applied on load (see lib/traqio.ts).
  */
 export function CookieBanner({ locale }: { locale: Locale }) {
   const t = copy[locale]
@@ -50,10 +49,7 @@ export function CookieBanner({ locale }: { locale: Locale }) {
     localStorage.setItem(CONSENT_KEY, consent)
     window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: consent }))
     // Genuinely gate analytics on the choice — no tracking call on refusal.
-    if (consent === 'denied') {
-      posthog.opt_out_capturing()
-      traqioOptOut()
-    } else posthog.opt_in_capturing()
+    if (consent === 'denied') traqioOptOut()
     setVisible(false)
   }
 

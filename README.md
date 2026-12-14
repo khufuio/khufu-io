@@ -19,12 +19,11 @@ Gate before shipping: `npm run lint && npm run typecheck && npm test && npm run 
 
 | Tool | What it does | Where |
 |---|---|---|
-| PostHog | Product analytics, funnel events, server-side lead record | `components/analytics/posthogProvider.tsx`, `lib/analytics.ts`, `lib/posthogServer.ts` |
-| Traqio | Same events, in parallel with PostHog. The server-side lead record carries no email address: HQ reads it from Resend through `lead_email_id` | `lib/traqio.ts`, `lib/traqioServer.ts` |
+| Traqio | Product analytics (page views, funnel events) and the server-side lead record. The lead record carries no email address: HQ reads it from Resend through `lead_email_id` | `components/analytics/traqioInit.tsx`, `lib/analytics.ts`, `lib/traqio.ts`, `lib/traqioServer.ts` |
 | LinkedIn Insight Tag | Retargeting audiences + Campaign Manager conversion | `components/analytics/linkedInInsightTag.tsx`, `lib/linkedin.ts` |
 
-PostHog, Traqio and LinkedIn read the same consent state (`lib/consent.ts`, written by the cookie banner).
-The banner only shows in the EU/EEA/UK. There, PostHog runs until the visitor
+Traqio and LinkedIn read the same consent state (`lib/consent.ts`, written by the cookie banner).
+The banner only shows in the EU/EEA/UK. There, Traqio runs until the visitor
 declines, and LinkedIn waits for an explicit "Accept". Everywhere else all run
 unless the visitor declines.
 
@@ -32,9 +31,9 @@ unless the visitor declines.
 
 There is **one** LinkedIn conversion, `NEXT_PUBLIC_LINKEDIN_CONVERSION_CONTACT`,
 « un contact a été pris » (decision `cmu7x1yj`). It fires on any of the three
-exits of `/sprint-v1`, at the same point as their PostHog event:
+exits of `/sprint-v1`, at the same point as their Traqio event:
 
-| PostHog event | Fired from |
+| Traqio event | Fired from |
 |---|---|
 | `sprint_booking_opened` | `sprintContact.tsx` (modal) and `sprintBookingLink.tsx` (closing link) |
 | `sprint_callback_requested` | `sprintCallback.tsx`, only after the server accepted the email |

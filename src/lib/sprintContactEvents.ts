@@ -1,5 +1,5 @@
 /**
- * The PostHog vocabulary of the Sprint V1 contact funnel.
+ * The analytics vocabulary of the Sprint V1 contact funnel.
  *
  * ⛔ NO DIRECTIVE IN THIS FILE, ON PURPOSE — same rule as lib/sprintAnchors.ts.
  * These names are read by client components today and may be read by a server

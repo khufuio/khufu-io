@@ -480,7 +480,7 @@ export const nl: Dictionary = {
       },
       {
         heading: 'Publieksmeting',
-        body: 'We gebruiken PostHog om te begrijpen hoe de site gebruikt wordt (paginaweergaven, trajecten). De gegevens worden geaggregeerd verwerkt en dienen uitsluitend om de site te verbeteren.',
+        body: 'We gebruiken Traqio om te begrijpen hoe de site gebruikt wordt (paginaweergaven, trajecten). De gegevens worden geaggregeerd verwerkt en dienen uitsluitend om de site te verbeteren.',
       },
       {
         heading: 'Adverteren op LinkedIn',

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { cn } from '@/lib/cn'
-import { track, identifyLead } from '@/lib/analytics'
+import { track } from '@/lib/analytics'
 import { readInternalSource } from '@/lib/internalSource'
 import { readUtm } from '@/lib/utm'
 import { pdfPath } from '@/content/leadMagnets'
@@ -59,7 +59,6 @@ export function LeadMagnetForm({
     setStatus('sending')
     const utm = readUtm()
     const source = readInternalSource()
-    identifyLead(email, { lead_magnet: slug, ...utm, internal_source: source ?? 'direct' })
     track('lead_magnet_submitted', { magnet: slug, placement, ...utm, internal_source: source ?? 'direct' })
 
     try {

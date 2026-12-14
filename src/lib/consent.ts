@@ -2,8 +2,8 @@
 //
 // Behaviour: analytics runs BY DEFAULT (opt-out model). The banner is shown only
 // to EU/EEA/UK visitors (where an analytics banner is expected); elsewhere we
-// never show it and just track. "Refuser" genuinely stops PostHog
-// (opt_out_capturing) and Traqio (forgetMe); "Accepter" keeps them on. The choice is stored in
+// never show it and just track. "Refuser" genuinely stops Traqio (forgetMe)
+// and keeps the LinkedIn tag off; "Accepter" keeps Traqio on. The choice is stored in
 // localStorage under CONSENT_KEY and re-applied on every load.
 export type Consent = 'granted' | 'denied'
 

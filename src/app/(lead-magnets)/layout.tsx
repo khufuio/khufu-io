@@ -3,7 +3,7 @@ import { Inter, Space_Grotesk } from 'next/font/google'
 import { Suspense } from 'react'
 import '../globals.css'
 import { site } from '@/content/site'
-import { PostHogProvider } from '@/components/analytics/posthogProvider'
+import { TraqioInit } from '@/components/analytics/traqioInit'
 import { CookieBanner } from '@/components/layout/cookieBanner'
 import { LinkedInInsightTag } from '@/components/analytics/linkedInInsightTag'
 
@@ -28,11 +28,10 @@ export default function LeadMagnetLayout({ children }: { children: React.ReactNo
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body>
         <Suspense fallback={null}>
-          <PostHogProvider>
-            {children}
-            <CookieBanner locale="en" />
-            <LinkedInInsightTag />
-          </PostHogProvider>
+          <TraqioInit />
+          {children}
+          <CookieBanner locale="en" />
+          <LinkedInInsightTag />
         </Suspense>
       </body>
     </html>

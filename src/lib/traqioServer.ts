@@ -1,8 +1,42 @@
-import type { LeadCapture } from '@/lib/posthogServer'
+export type LeadCapture = {
+  /** Random id of this capture: Traqio's anonymousId and event id, and HQ's dedupe key. */
+  captureId: string
+  /**
+   * A Resend mail that names the lead, and the field the address sits in: `to` on
+   * the guide, `reply_to` on the founder notification when the guide was refused.
+   * What Traqio gets instead of the address.
+   */
+  emailRef?: { id: string; field: 'to' | 'reply_to' }
+  magnet: string
+  placement?: string
+  utm: Record<string, string>
+  /** Internal surface that sent the visitor, when it was one of ours. */
+  source?: string
+  /**
+   * Resend ids of the follow-up emails queued for this capture, in send order.
+   *
+   * The nurture mails sit in Resend's schedule for up to a week, so an opt-out
+   * arriving on day 1 has to cancel them — and `emails.cancel` needs the id.
+   * This deployment cannot cancel anything itself (that takes a full-access
+   * key, deliberately absent here, see the route), so the ids are recorded for
+   * HQ, which holds the key and reads these events.
+   */
+  scheduledIds?: string[]
+  /**
+   * Whether the guide email actually went out. A capture is recorded either way:
+   * the visitor downloaded the PDF regardless, so a Resend outage must not make
+   * the lead — and the ad that paid for it — disappear from the numbers.
+   */
+  delivered: boolean
+}
 
 /**
- * Server-side Traqio capture of a lead — the twin of lib/posthogServer.ts, sent
- * in parallel until PostHog is retired (todo cmxkev4n).
+ * Server-side Traqio capture of a lead — the business record of a submission
+ * the visitor deliberately made, HQ's lead list is built from it.
+ *
+ * Captured server-side rather than in the browser so a lead is never lost to an
+ * ad-blocker, a failed script or a declined analytics banner. The client event
+ * (`lead_magnet_submitted`) still fires for funnel analysis.
  *
  * ⚠️ NO EMAIL ADDRESS LEAVES THROUGH HERE. An analytics store has no use for it.
  * The event carries `lead_email_id`, the opaque Resend id of a mail that names the
@@ -10,8 +44,8 @@ import type { LeadCapture } from '@/lib/posthogServer'
  * Resend keeps a sent mail for 30 days, so HQ must import within that window —
  * past it, the founder notification in the mailbox still holds the address.
  *
- * Uses a SECRET server key (`tq_sk_…`), unlike PostHog's public one: Traqio only
- * accepts backend events with it. It can write events and read nothing.
+ * Uses a SECRET server key (`tq_sk_…`): Traqio only accepts backend events with
+ * it. It can write events and read nothing.
  */
 const ENDPOINT = 'https://api.traqio.app/ingest/analytics/server'
 const ATTEMPTS = 2
@@ -23,7 +57,7 @@ const EMAIL_LIKE = /\S+@\S+/
 export function traqioLeadBatch(lead: LeadCapture, now: number): Record<string, unknown> {
   const utm = Object.fromEntries(Object.entries(lead.utm).filter(([, v]) => !EMAIL_LIKE.test(v)))
   return {
-    // Random per capture, never the address (PostHog's distinct_id is the address).
+    // Random per capture, never the address.
     anonymousId: lead.captureId,
     events: [
       {

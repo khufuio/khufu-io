@@ -495,7 +495,7 @@ export const tr: Dictionary = {
       },
       {
         heading: 'Kitle ölçümü',
-        body: 'Sitenin kullanımını anlamak için PostHog kullanırız (görüntülenen sayfalar, kullanıcı yolları). Veriler toplu halde işlenir ve yalnızca siteyi iyileştirmeye hizmet eder.',
+        body: 'Sitenin kullanımını anlamak için Traqio kullanırız (görüntülenen sayfalar, kullanıcı yolları). Veriler toplu halde işlenir ve yalnızca siteyi iyileştirmeye hizmet eder.',
       },
       {
         heading: 'LinkedIn reklamları',

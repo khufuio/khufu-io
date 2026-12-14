@@ -25,7 +25,7 @@ export type GuideBlock =
   | { checklist: { n: number; q: string; why: string; redFlag: string }[] }
 
 export type GuideChapter = {
-  /** Stable anchor id — also the PostHog property when a chapter is linked to. */
+  /** Stable anchor id — also the analytics property when a chapter is linked to. */
   id: string
   title: string
   /** One line shown in the "what's inside" outline, on the page and in the PDF. */
