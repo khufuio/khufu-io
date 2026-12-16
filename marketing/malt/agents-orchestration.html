@@ -1,0 +1,84 @@
+<!doctype html>
+<!--
+  Neutral Malt portfolio thumbnail (todo cmxqplba, 2026-12-16): a from-scratch
+  diagram of a multi-agent pipeline. Rule: no capture of any internal tool, no
+  real data, no conversation, no todo, no product name, no e-mail, no price.
+  Render: npm run capture:clean-visual -- --url=file://<abs path> --width=1600 --height=900
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1600px; height: 900px; overflow: hidden; }
+  body {
+    background: radial-gradient(1200px 700px at 50% 45%, #1e1b4b 0%, #0b0b14 70%);
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #e5e7ff;
+  }
+  svg { display: block; }
+  .label { font-size: 26px; font-weight: 600; fill: #eef0ff; }
+  .sub { font-size: 18px; fill: #a5a8d6; }
+  .core { font-size: 34px; font-weight: 700; fill: #ffffff; }
+  .coresub { font-size: 20px; fill: #c7c9ff; }
+  .title { font-size: 44px; font-weight: 700; fill: #ffffff; letter-spacing: -0.5px; }
+  .kicker { font-size: 18px; font-weight: 700; fill: #8b8cf8; letter-spacing: 4px; }
+</style>
+</head>
+<body>
+<svg width="1600" height="900" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#4338ca"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8b8cf8"/>
+    </marker>
+  </defs>
+
+  <text x="800" y="92" text-anchor="middle" class="kicker">ARCHITECTURE</text>
+  <text x="800" y="148" text-anchor="middle" class="title">Agents IA orchestrés, de la spécification au run</text>
+
+  <!-- links from the orchestrator to each agent -->
+  <g stroke="#8b8cf8" stroke-width="3" fill="none" stroke-dasharray="8 8" opacity="0.85">
+    <path d="M800 500 L330 320" marker-end="url(#arrow)"/>
+    <path d="M800 500 L1270 320" marker-end="url(#arrow)"/>
+    <path d="M800 500 L250 620" marker-end="url(#arrow)"/>
+    <path d="M800 500 L1350 620" marker-end="url(#arrow)"/>
+    <path d="M800 500 L560 790" marker-end="url(#arrow)"/>
+    <path d="M800 500 L1040 790" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- orchestrator -->
+  <circle cx="800" cy="500" r="130" fill="url(#core)"/>
+  <circle cx="800" cy="500" r="155" fill="none" stroke="#6366f1" stroke-width="2" opacity="0.5"/>
+  <text x="800" y="495" text-anchor="middle" class="core">Orchestrateur</text>
+  <text x="800" y="530" text-anchor="middle" class="coresub">LLM · outils MCP</text>
+
+  <!-- agents -->
+  <g>
+    <rect x="160" y="250" width="300" height="100" rx="20" fill="#16163a" stroke="#3f3f8f" stroke-width="2"/>
+    <text x="310" y="295" text-anchor="middle" class="label">Spécification</text>
+    <text x="310" y="327" text-anchor="middle" class="sub">besoin → plan</text>
+
+    <rect x="1140" y="250" width="300" height="100" rx="20" fill="#16163a" stroke="#3f3f8f" stroke-width="2"/>
+    <text x="1290" y="295" text-anchor="middle" class="label">Code</text>
+    <text x="1290" y="327" text-anchor="middle" class="sub">agents développeurs</text>
+
+    <rect x="80" y="580" width="300" height="100" rx="20" fill="#16163a" stroke="#3f3f8f" stroke-width="2"/>
+    <text x="230" y="625" text-anchor="middle" class="label">Tests &amp; revue</text>
+    <text x="230" y="657" text-anchor="middle" class="sub">gates automatiques</text>
+
+    <rect x="1220" y="580" width="300" height="100" rx="20" fill="#16163a" stroke="#3f3f8f" stroke-width="2"/>
+    <text x="1370" y="625" text-anchor="middle" class="label">Déploiement</text>
+    <text x="1370" y="657" text-anchor="middle" class="sub">CI/CD continu</text>
+
+    <rect x="400" y="760" width="300" height="100" rx="20" fill="#16163a" stroke="#3f3f8f" stroke-width="2"/>
+    <text x="550" y="805" text-anchor="middle" class="label">Supervision</text>
+    <text x="550" y="837" text-anchor="middle" class="sub">logs · alertes</text>
+
+    <rect x="900" y="760" width="300" height="100" rx="20" fill="#16163a" stroke="#3f3f8f" stroke-width="2"/>
+    <text x="1050" y="805" text-anchor="middle" class="label">Validation humaine</text>
+    <text x="1050" y="837" text-anchor="middle" class="sub">décisions clés</text>
+  </g>
+</svg>
+</body>
+</html>
