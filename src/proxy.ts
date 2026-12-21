@@ -42,8 +42,10 @@ function withGeoCookies(req: NextRequest, res: NextResponse): NextResponse {
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl
 
-  // Skip API, Next internals, the Traqio proxy, metadata routes, and static files.
+  // Skip API, Next internals, the Traqio proxy, metadata routes, static files,
+  // and the /cafe short link (a route handler at the root, never localized).
   if (
+    pathname === '/cafe' ||
     pathname.startsWith('/_next') ||
     pathname.startsWith('/tq/') ||
     pathname.startsWith('/api') ||

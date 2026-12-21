@@ -84,14 +84,23 @@ export function traqioLeadBatch(lead: LeadCapture, now: number): Record<string, 
 }
 
 /** Record a captured lead in Traqio. Never throws; returns whether it landed. */
-export async function captureLeadTraqio(lead: LeadCapture): Promise<boolean> {
+export function captureLeadTraqio(lead: LeadCapture): Promise<boolean> {
+  return sendTraqioBatch(traqioLeadBatch(lead, Date.now()), '[lead-magnet]', lead.captureId)
+}
+
+/**
+ * POST one batch to Traqio's server ingest with the secret key, one retry on a
+ * network or server failure. Never throws; returns whether Traqio accepted it.
+ * `tag` and `id` only label the logs.
+ */
+export async function sendTraqioBatch(batch: Record<string, unknown>, tag: string, id: string): Promise<boolean> {
   const key = process.env.TRAQIO_SECRET_KEY
   if (!key) {
-    console.warn('[lead-magnet] TRAQIO_SECRET_KEY unset — lead not sent to Traqio:', lead.captureId)
+    console.warn(`${tag} TRAQIO_SECRET_KEY unset — event not sent to Traqio:`, id)
     return false
   }
 
-  const body = JSON.stringify(traqioLeadBatch(lead, Date.now()))
+  const body = JSON.stringify(batch)
   for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
     try {
       const res = await fetch(ENDPOINT, {
@@ -103,11 +112,11 @@ export async function captureLeadTraqio(lead: LeadCapture): Promise<boolean> {
       // A refused event still answers 2xx, with `accepted: 0` — read the body.
       const answer = (await res.json().catch(() => null)) as { accepted?: number } | null
       if (res.ok && (answer?.accepted ?? 0) > 0) return true
-      console.error('[lead-magnet] LEAD NOT IN TRAQIO:', lead.captureId, res.status, JSON.stringify(answer))
+      console.error(`${tag} EVENT NOT IN TRAQIO:`, id, res.status, JSON.stringify(answer))
       // Our fault (bad key, bad payload): the same request would be refused again.
       if (res.status < 500 && res.status !== 429) return false
     } catch (e) {
-      console.error('[lead-magnet] LEAD NOT IN TRAQIO:', lead.captureId, e instanceof Error ? e.message : String(e))
+      console.error(`${tag} EVENT NOT IN TRAQIO:`, id, e instanceof Error ? e.message : String(e))
     }
   }
   return false
