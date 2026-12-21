@@ -28,6 +28,7 @@
     "capture:ad-screens": "node scripts/captureAdScreens.mjs",
     "capture:mockups": "node scripts/captureSprintMockups.mjs",
     "capture:clean-visual": "node scripts/captureCleanVisual.mjs",
+    "capture:site-audit": "node scripts/captureSiteAudit.mjs",
     "ads:typecheck": "tsc -p ads/meta-sprint-v1",
     "leads:resellers": "tsx scripts/resellersLeadgen.ts"
   },
